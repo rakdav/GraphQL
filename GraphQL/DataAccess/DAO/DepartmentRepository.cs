@@ -24,5 +24,13 @@ namespace GraphQL.DataAccess.DAO
             await _context.SaveChangesAsync();
             return department;
         }
+        public async Task<Department> DeleteDepartment(int id)
+        {
+            var empDel = await _context.Department.FindAsync(id);
+            if (empDel == null) return null!;
+            _context.Department.Remove(empDel);
+            await _context.SaveChangesAsync();
+            return empDel;
+        }
     }
 }

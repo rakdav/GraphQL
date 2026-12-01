@@ -55,5 +55,10 @@ namespace GraphQL.DataAccess.Data
         {
             return await employeeRepository.DeleteEmployee(id);
         }
+
+        public async Task<Department> DeleteDepartment([Service] DepartmentRepository depRepository, [Service] ITopicEventSender eventSender, int id)
+        {
+            return await depRepository.DeleteDepartment(id);
+        }
     }
 }
